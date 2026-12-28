@@ -1,0 +1,18 @@
+/* Campos de los formularios */
+.campo { display: block; width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid #C5C5D5; border-radius: 8px; background: #fff; font-weight: 400; }
+.campo:focus { border-color: #103198; }
+input[type="checkbox"] { margin-top: 3px; width: 1rem; height: 1rem; accent-color: #103198; }
+.favorito { transition: transform .15s ease, color .15s ease; }
+.favorito:hover { transform: scale(1.15); }
+.favorito:active { transform: scale(.9); }
+
+/* Borde superior de color según la categoría (el color llega en la variable --rama) */
+article.rama { border-top: 5px solid var(--rama, #C5C5D5); }
+.chip-rama::before {
+  content: ''; display: inline-block; width: .6rem; height: .6rem; margin-right: .4rem;
+  border-radius: 50%; background: var(--rama, #C5C5D5);
+}
+
+/* Pin del mapa: una gota del color de la categoría */
+.pin-rama span { display: block; width: 28px; height: 28px; background: var(--rama, #103198); border: 3px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+.leaflet-container { font-family: inherit; z-index: 0; }

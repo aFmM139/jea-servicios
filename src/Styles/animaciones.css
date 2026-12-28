@@ -1,0 +1,28 @@
+/* Animaciones suaves, compartidas por todas las páginas */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.aparece { animation: aparecer .45s ease-out backwards; }
+
+.tarjeta {
+  animation: aparecer .4s ease-out backwards;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(16, 49, 152, .12);
+}
+
+a, button {
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease,
+              transform .15s ease, box-shadow .15s ease, opacity .15s ease;
+}
+button:not(:disabled):active, a[class*="bg-"]:active { transform: scale(.97); }
+:focus-visible { outline: 3px solid #FDCC14; outline-offset: 2px; }
+
+/* Quien prefiere menos movimiento no ve animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

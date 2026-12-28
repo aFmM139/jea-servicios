@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Talento Joven | Servicio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      colors: { primario: '#103198', oscuro: '#001D6F', acento: '#FDCC14', fondo: '#F4F2FC', borde: '#C5C5D5', texto: '#1A1B22', suave: '#444653' },
+      fontFamily: { titulo: ['Montserrat', 'sans-serif'], cuerpo: ['"Spline Sans"', 'sans-serif'] }
+    } } }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Spline+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/Styles/animaciones.css">
+  <link rel="stylesheet" href="/src/Styles/componentes.css">
+</head>
+<body class="bg-fondo text-texto font-cuerpo">
+  <div id="encabezado"></div>
+
+  <main class="max-w-3xl mx-auto px-6 py-12">
+    <a href="./index.html#servicios" class="text-sm font-semibold text-primario">← Volver a los servicios</a>
+    <p id="estado" role="status" class="mt-6 text-suave">Cargando...</p>
+
+    <article id="contenido" hidden class="rama aparece mt-6 bg-white border border-borde rounded-2xl p-8 space-y-5">
+      <div class="flex justify-between gap-3">
+        <p><span id="categoria" class="chip-rama rounded-full bg-fondo text-primario px-3 py-1 text-xs font-semibold"></span></p>
+        <span id="corazon"></span>
+      </div>
+      <div class="flex flex-wrap justify-between gap-4">
+        <div>
+          <h1 id="titulo" class="font-titulo font-bold text-3xl"></h1>
+          <p id="quien" class="text-suave"></p>
+          <p class="mt-1 text-sm font-semibold"><span aria-hidden="true">📍</span> <span id="ubicacion"></span> · <a id="mapa" target="_blank" rel="noopener" class="text-primario underline">Ver en el mapa</a></p>
+        </div>
+        <p id="precio" class="font-titulo font-bold text-2xl text-primario"></p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-sm font-semibold">
+        <span id="modalidad" class="rounded-full border border-borde px-3 py-1"></span>
+        <span id="experiencia" hidden class="rounded-full border border-borde px-3 py-1"></span>
+      </div>
+      <div id="mapa-detalle" hidden class="h-64 w-full rounded-xl border border-borde overflow-hidden"></div>
+      <p id="descripcion" class="whitespace-pre-line text-suave"></p>
+      <div class="border-t border-borde pt-5 space-y-3">
+        <p class="text-sm text-suave">Teléfono: <strong id="telefono" class="text-texto"></strong></p>
+        <div class="flex flex-wrap gap-3">
+          <a id="contacto" target="_blank" rel="noopener" class="inline-block rounded bg-primario text-white px-6 py-3 font-semibold"></a>
+          <a id="llamar" hidden class="inline-block rounded border border-primario text-primario px-6 py-3 font-semibold">Llamar</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script type="module" src="/src/pages/detalle.js"></script>
+</body>
+</html>
